@@ -1,0 +1,111 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
+  <title id="title">Slimey Jump screenshot</title>
+  <desc id="desc">A stylized in-game screenshot showing a slime, floating platforms, combo score, and rainbow effect.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#091632"/>
+      <stop offset="56%" stop-color="#071023"/>
+      <stop offset="100%" stop-color="#04070f"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="18%" r="60%">
+      <stop offset="0%" stop-color="#7ee6ff" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#7ee6ff" stop-opacity="0.04"/>
+      <stop offset="100%" stop-color="#7ee6ff" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="slime" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#b7ffd0"/>
+      <stop offset="55%" stop-color="#58e08a"/>
+      <stop offset="100%" stop-color="#1b9d4d"/>
+    </linearGradient>
+    <linearGradient id="platform" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#5d7cff"/>
+      <stop offset="100%" stop-color="#24356a"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#385788"/>
+      <stop offset="100%" stop-color="#1d2b46"/>
+    </linearGradient>
+    <linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ff5a79"/>
+      <stop offset="18%" stop-color="#ffa54b"/>
+      <stop offset="36%" stop-color="#ffe36b"/>
+      <stop offset="54%" stop-color="#6dff9d"/>
+      <stop offset="72%" stop-color="#63dfff"/>
+      <stop offset="90%" stop-color="#b28cff"/>
+      <stop offset="100%" stop-color="#ff5a79"/>
+    </linearGradient>
+    <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="18" result="blur"/>
+      <feColorMatrix in="blur" type="matrix" values="1 0 0 0 0.2  0 1 0 0 0.3  0 0 1 0 0.6  0 0 0 0.8 0"/>
+    </filter>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <g opacity="0.5" fill="#f5fbff">
+    <circle cx="140" cy="120" r="3"/>
+    <circle cx="300" cy="210" r="2"/>
+    <circle cx="470" cy="92" r="2.5"/>
+    <circle cx="1240" cy="150" r="2"/>
+    <circle cx="1450" cy="80" r="3"/>
+    <circle cx="1360" cy="300" r="2.4"/>
+    <circle cx="980" cy="230" r="2.2"/>
+    <circle cx="1120" cy="90" r="3"/>
+  </g>
+
+  <g fill="#121a36" opacity="0.6">
+    <rect x="0" y="650" width="1600" height="250"/>
+    <circle cx="180" cy="690" r="110"/>
+    <circle cx="360" cy="700" r="155"/>
+    <circle cx="1160" cy="685" r="135"/>
+    <circle cx="1400" cy="708" r="160"/>
+  </g>
+
+  <g filter="url(#softGlow)">
+    <rect x="120" y="618" width="1360" height="42" rx="21" fill="#8de6ff" opacity="0.14"/>
+    <rect x="250" y="500" width="220" height="22" rx="11" fill="url(#platform)"/>
+    <rect x="560" y="420" width="210" height="22" rx="11" fill="url(#platform)"/>
+    <rect x="860" y="332" width="255" height="22" rx="11" fill="url(#platform)"/>
+    <rect x="1170" y="258" width="200" height="22" rx="11" fill="url(#platform)"/>
+  </g>
+
+  <rect x="120" y="618" width="1360" height="42" rx="21" fill="url(#ground)"/>
+  <rect x="252" y="500" width="220" height="22" rx="11" fill="url(#platform)"/>
+  <rect x="562" y="420" width="210" height="22" rx="11" fill="url(#platform)"/>
+  <rect x="862" y="332" width="255" height="22" rx="11" fill="url(#platform)"/>
+  <rect x="1172" y="258" width="200" height="22" rx="11" fill="url(#platform)"/>
+
+  <g>
+    <circle cx="795" cy="570" r="36" fill="#97ffd3" opacity="0.22"/>
+    <path d="M748 560c12-40 47-70 92-70s80 30 92 70c10 34-4 78-28 102-18 18-38 26-64 26s-46-8-64-26c-24-24-38-68-28-102z" fill="url(#slime)"/>
+    <ellipse cx="796" cy="542" rx="53" ry="22" fill="#ffffff" opacity="0.28"/>
+    <circle cx="770" cy="558" r="9" fill="#10341f"/>
+    <circle cx="822" cy="558" r="9" fill="#10341f"/>
+    <path d="M773 583c14 13 37 13 51 0" fill="none" stroke="#10341f" stroke-width="7" stroke-linecap="round"/>
+  </g>
+
+  <g opacity="0.95">
+    <rect x="1040" y="94" width="440" height="106" rx="28" fill="#101937" opacity="0.9"/>
+    <rect x="1060" y="116" width="126" height="26" rx="13" fill="#7cff9d" opacity="0.95"/>
+    <text x="1123" y="134" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="700" fill="#0c2a18">COMBO x10</text>
+    <text x="1210" y="139" font-family="Arial, Helvetica, sans-serif" font-size="34" font-weight="800" fill="#f2f7ff">Slimey Jump</text>
+    <text x="1210" y="173" font-family="Arial, Helvetica, sans-serif" font-size="18" fill="#c9d7ff">Rainbow mode active • 10 points per jump</text>
+  </g>
+
+  <g opacity="0.72">
+    <circle cx="335" cy="470" r="12" fill="#ffe07b"/>
+    <circle cx="610" cy="396" r="10" fill="#7ee6ff"/>
+    <circle cx="910" cy="307" r="11" fill="#ff8fe7"/>
+    <circle cx="1218" cy="238" r="10" fill="#7cff9d"/>
+  </g>
+
+  <g stroke="url(#rainbow)" stroke-width="8" stroke-linecap="round" opacity="0.8">
+    <path d="M730 545c-58-95-11-164 51-210" fill="none"/>
+    <path d="M760 540c-42-72-16-138 20-177" fill="none"/>
+  </g>
+
+  <text x="92" y="92" font-family="Arial, Helvetica, sans-serif" font-size="44" font-weight="800" fill="#f4f8ff">Slimey Jump Showcase Screenshot</text>
+  <text x="92" y="130" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="#a7b5df">Static preview art generated locally inside Assets/Website</text>
+</svg>
+

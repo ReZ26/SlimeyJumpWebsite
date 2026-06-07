@@ -1,0 +1,550 @@
+<!doctype html>
+<html lang="en" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xmlns="D:/Program Files/JetBrains/JetBrains Rider 2025.2.4/lib/modules/intellij.relaxng.jar!/resources/html5-schema/html5.rnc"
+      xsi:schemaLocation="D:/Program Files/JetBrains/JetBrains Rider 2025.2.4/lib/modules/intellij.relaxng.jar!/resources/html5-schema/html5.rnc file:/D:/Unity%20Project/SideProject_Git/UIElementsSchema/D:/Program%20Files/JetBrains/JetBrains%20Rider%202025.2.4/lib/modules/intellij.relaxng.jar!/resources/html5-schema/html5.rnc.xsd">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Slimey Jump</title>
+  <meta name="description" content="A static showcase website for Slimey Jump with about, screenshot, and trailer sections. All media stays inside Assets/Website." />
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-a: #0b1020;
+      --bg-b: #11192f;
+      --line: rgba(130, 190, 255, 0.18);
+      --text: #eef5ff;
+      --muted: rgba(238, 245, 255, 0.72);
+      --shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      --radius: 26px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(93, 131, 255, 0.24), transparent 30%),
+        radial-gradient(circle at 80% 12%, rgba(116, 255, 202, 0.18), transparent 24%),
+        linear-gradient(160deg, var(--bg-a), var(--bg-b));
+      color: var(--text);
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body::before,
+    body::after {
+      content: "";
+      position: fixed;
+      pointer-events: none;
+      border-radius: 50%;
+      filter: blur(24px);
+      opacity: 0.24;
+      z-index: 0;
+    }
+
+    body::before {
+      width: 380px;
+      height: 380px;
+      top: -80px;
+      right: -100px;
+      background: #7ee6ff;
+    }
+
+    body::after {
+      width: 320px;
+      height: 320px;
+      left: -120px;
+      bottom: -120px;
+      background: #7cff9d;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      width: min(1240px, calc(100vw - 24px));
+      margin: 0 auto;
+      padding: 10px 0 12px; /* tighter top/bottom */
+      display: grid;
+      gap: 10px; /* smaller gaps between sections */
+      animation: slideInUp 0.8s ease-out;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    @keyframes glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(126, 230, 255, 0.4); }
+      50% { box-shadow: 0 0 40px rgba(126, 230, 255, 0.8); }
+    }
+
+    .hero,
+    .card,
+    .media-frame {
+      border: 1px solid var(--line);
+      background: linear-gradient(180deg, rgba(19, 31, 61, 0.8), rgba(8, 13, 28, 0.82));
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(14px);
+      border-radius: var(--radius);
+      transition: all 0.3s ease;
+      animation: fadeIn 0.6s ease-out;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 24px 80px rgba(126, 230, 255, 0.2);
+      border-color: rgba(126, 230, 255, 0.4);
+    }
+
+    .hero {
+      padding: 12px; /* tighter hero */
+      display: grid;
+      gap: 8px;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .app-icon {
+      width: 72px;
+      height: 72px;
+      flex: 0 0 auto;
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(136, 182, 255, 0.16);
+      box-shadow: 0 14px 24px rgba(0, 0, 0, 0.26);
+      background: rgba(9, 15, 31, 0.84);
+    }
+
+    .app-icon img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(124, 255, 157, 0.12);
+      border: 1px solid rgba(124, 255, 157, 0.25);
+      color: #d8ffe2;
+      font-size: 0.92rem;
+      white-space: nowrap;
+      text-decoration: none;
+      transition: transform 140ms ease, filter 140ms ease, background 140ms ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .chip::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.3);
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+    }
+
+    .chip:active::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .chip:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.08);
+    }
+
+    .chip.play-store {
+      background: rgba(126, 230, 255, 0.12);
+      border-color: rgba(126, 230, 255, 0.28);
+      color: #e8fbff;
+      animation: glow 2s ease-in-out infinite;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(2rem, 3.2vw, 3.6rem);
+      line-height: 1;
+    }
+
+    .hero p,
+    .card p,
+    .meta {
+      color: var(--muted);
+      line-height: 1.4;
+      margin: 0;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+      gap: 20px; /* reduced column gap */
+      align-items: start;
+    }
+
+    .card {
+      padding: 10px; /* tighter cards */
+      display: grid;
+      gap: 8px;
+    }
+
+    .card h2,
+    .card h3 {
+      margin: 0;
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .stat,
+    .bullet {
+      border-radius: 18px;
+      background: rgba(9, 15, 31, 0.84);
+      border: 1px solid rgba(136, 182, 255, 0.12);
+      padding: 12px 14px;
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.05rem;
+      margin-bottom: 4px;
+    }
+
+    .split {
+      display: grid;
+      gap: 12px;
+    }
+
+    .bullet {
+      line-height: 1.5;
+      color: rgba(238, 245, 255, 0.88);
+    }
+
+    .media-grid {
+      display: grid;
+      gap: 8px;
+    }
+
+    .media-frame {
+      overflow: hidden;
+      position: relative;
+      /* baseline small so non-video frames don't force a tall card */
+      min-height: 72px;
+    }
+
+    .media-frame.screenshot-frame {
+      /* very compact screenshot preview */
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      height: 384px; /* 3x larger: 128px × 3 */
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .media-frame img,
+    .media-frame iframe {
+      display: block;
+      border: 0;
+      background: #050910;
+      transition: transform 0.4s ease, filter 0.4s ease;
+    }
+
+    /* Screenshot image: strictly fit the small frame */
+    .media-frame.screenshot-frame img {
+      object-fit: contain;
+      width: auto;
+      height: 100%; /* explicitly fill the screenshot frame height */
+      max-height: 100%; /* fill the forced frame height */
+      max-width: 2400px; /* 3x larger: 800px × 3 */
+      transition: opacity 140ms ease, transform 140ms ease;
+      display: block;
+      vertical-align: middle;
+    }
+
+    .media-frame.screenshot-frame:hover img {
+      transform: scale(1.02);
+      filter: brightness(1.1);
+    }
+
+    /* Video frame specific sizing: keep embedded player compact */
+    .media-frame.video-frame {
+      /* base compact height for desktop */
+      min-height: 640px; /* 4x larger */
+      display: block;
+      position: relative;
+    }
+
+    .media-frame.video-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: var(--radius);
+      background: radial-gradient(circle at top right, rgba(126, 230, 255, 0.1), transparent 70%);
+      pointer-events: none;
+    }
+
+    .media-frame.video-frame iframe {
+      /* make iframe fill the container so reducing the container reduces the player */
+      width: 100%;
+      height: 100%;
+      max-height: none;
+      display: block;
+      border-radius: 10px;
+      transition: filter 0.4s ease;
+    }
+
+    .media-frame.video-frame:hover iframe {
+      filter: brightness(1.05);
+    }
+
+    /* Make caption overlay compact so it doesn't add to frame height */
+    .media-frame .caption {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 6px;
+      padding: 3px 8px;
+      border-top: none;
+      background: linear-gradient(180deg, rgba(8,13,28,0.64), rgba(8,13,28,0.44));
+      border-radius: 10px;
+      backdrop-filter: blur(6px);
+      font-size: 0.82rem;
+      line-height: 1.2;
+      animation: slideInUp 0.4s ease-out 0.2s backwards;
+    }
+
+    .caption {
+      padding: 14px 16px 16px;
+      border-top: 1px solid rgba(136, 182, 255, 0.12);
+      background: rgba(8, 13, 28, 0.72);
+      display: grid;
+      gap: 8px;
+    }
+
+    .caption strong {
+      font-size: 1.02rem;
+      background: linear-gradient(90deg, #d8ffe2, #e8fbff);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .caption p {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .footer {
+      padding: 14px 18px;
+      border-radius: 22px;
+      border: 1px solid rgba(136, 182, 255, 0.1);
+      background: rgba(8, 13, 28, 0.68);
+      color: rgba(238, 245, 255, 0.6);
+      font-size: 0.92rem;
+      line-height: 1.45;
+      transition: all 0.3s ease;
+      animation: fadeIn 0.8s ease-out 0.4s backwards;
+    }
+
+    .footer:hover {
+      background: rgba(8, 13, 28, 0.88);
+      border-color: rgba(126, 230, 255, 0.3);
+      color: rgba(238, 245, 255, 0.9);
+      transform: translateY(-2px);
+      box-shadow: 0 10px 30px rgba(126, 230, 255, 0.15);
+    }
+
+    @media (max-width: 980px) {
+      .layout { grid-template-columns: 1fr; }
+      .about-grid { grid-template-columns: 1fr; }
+      .media-frame { min-height: 56px; }
+      .media-frame.screenshot-frame { height: 336px; }
+      /* reduce video height on tablet */
+      .media-frame.video-frame { min-height: 560px; }
+    }
+ 
+     @media (max-width: 680px) {
+       .page { width: min(100vw - 16px, 1240px); padding-top: 6px; }
+       .hero, .card, .media-frame { border-radius: 22px; }
+       .hero { padding: 12px; }
+       .card { padding: 10px; }
+       .media-frame { min-height: 48px; }
+       .media-frame.screenshot-frame { height: 288px; }
+       /* hide caption on very small screens to save space */
+       .media-frame.screenshot-frame .caption { display: none; }
+       /* reduce video height on small phones */
+       .media-frame.video-frame { min-height: 480px; }
+     }
+   </style>
+ </head>
+ <body>
+   <div class="page">
+     <header class="hero">
+       <div class="brand-row">
+         <div class="brand">
+           <div class="slime-badge" aria-hidden="true"><span></span></div>
+           <div class="app-icon" aria-hidden="true">
+             <img src="./_App Icon.png" alt="" />
+           </div>
+           <div>
+             <h1>Slimey Jump</h1>
+             <p>A vibrant 2D endless platformer. Jump higher, build combos, chase endless heights.</p>
+           </div>
+         </div>
+         <div class="chips" aria-label="Project highlights">
+           <a class="chip play-store" href="https://play.google.com/store/apps/details?id=com.PlaygroundTest.SlimeyJump&hl=en_IN" target="_blank" rel="noopener noreferrer">Play Store</a>
+         </div>
+       </div>
+     </header>
+
+     <main class="layout">
+       <section class="card" aria-labelledby="about-title">
+         <h2 id="about-title">About</h2>
+         <p>
+           Slimey Jump is a 2D endless platformer about pushing a slime upward through floating platforms,
+           building combo streaks, and chasing rainbow mode when the run gets intense.
+         </p>
+           <br></br>
+           <br></br>
+           
+           <t></t>
+           <h2 id="about-title">Feature</h2>
+         <div class="about-grid">
+           <div class="stat">
+             <strong>Core feel</strong>
+             Quick jumps and combo streaks.
+           </div>
+           <div class="stat">
+             <strong>Style</strong>
+             Colorful, glowing arcade style.
+           </div>
+           <div class="stat">
+             <strong>Combo idea</strong>
+             Higher jumps = longer streaks = more points.
+           </div>
+           <div class="stat">
+             <strong>Media</strong>
+             All assets are local.
+           </div>
+         </div>
+
+         
+       </section>
+
+       <section class="card media-grid" aria-labelledby="screenshot-title">
+         <div>
+           <h3 id="screenshot-title">Screenshot</h3>
+           <p class="meta">Screenshot gallery rotating every few seconds.</p>
+         </div>
+         <div class="media-frame screenshot-frame">
+           <img id="screenshotImage" src="./Screenshot 2026-04-06 211118.png" alt="Slimey Jump screenshot showing the slime, floating platforms, and combo UI" />
+           <div class="caption">
+             <strong>In-game look</strong>
+           </div>
+         </div>
+       </section>
+     </main>
+
+     <section class="card" aria-labelledby="video-title">
+       <div>
+         <h2 id="video-title">Video</h2>
+         <p class="meta">Watch the Gameplay.</p>
+       </div>
+
+       <div class="media-frame video-frame" style="min-height: 640px;">
+         <iframe
+           src="https://www.youtube.com/embed/z44rl-hI6EQ"
+           title="Slimey Jump YouTube video preview"
+           loading="lazy"
+           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+           allowfullscreen>
+         </iframe>
+         <div class="caption">
+           <strong>Trailer / video preview</strong>
+           <p>Official trailer.</p>
+         </div>
+       </div>
+     </section>
+
+     <footer class="footer">
+       Slimey Jump — Play on Google Play Store. Jump, build combos, reach new heights.
+     </footer>
+   </div>
+
+   <script>
+     (() => {
+       const screenshotImage = document.getElementById('screenshotImage');
+       const screenshots = [
+         './Screenshot 2026-04-06 211023.png',
+         './Screenshot 2026-04-06 211038.png',
+         './Screenshot 2026-04-06 211051.png',
+         './Screenshot 2026-04-06 211118.png'
+       ];
+
+       if (!screenshotImage || screenshots.length < 2) return;
+
+       let index = Math.max(0, screenshots.indexOf(screenshotImage.getAttribute('src')));
+
+       const rotate = () => {
+         screenshotImage.classList.add('is-fading');
+         window.setTimeout(() => {
+           index = (index + 1) % screenshots.length;
+           screenshotImage.src = screenshots[index];
+           screenshotImage.alt = `Slimey Jump screenshot ${index + 1} showing the slime, floating platforms, and combo UI`;
+           screenshotImage.classList.remove('is-fading');
+         }, 260);
+       };
+
+       window.setInterval(rotate, 4500);
+     })();
+   </script>
+ </body>
+</html>
+
