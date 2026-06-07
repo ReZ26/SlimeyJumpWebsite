@@ -1,0 +1,4 @@
+﻿# ads.txt for Slimey Jump website - add to project root and publish to your web host
+# Replace pub-2429330918191109 with your real AdMob publisher ID if different
+google.com, pub-2429330918191109, DIRECT, f08c47fec0942fa0
+
