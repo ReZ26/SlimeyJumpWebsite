@@ -1,4 +1,1 @@
-﻿# app-ads.txt for Slimey Jump website - AdMob expects the file to be named app-ads.txt
-# Replace pub-2429330918191109 with your real AdMob publisher ID if different
-google.com, pub-2429330918191109, DIRECT, f08c47fec0942fa0
-
+google.com, pub-7841493567155718, DIRECT, f08c47fec0942fa0

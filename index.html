@@ -10,6 +10,9 @@
   <link rel="shortcut icon" type="image/png" sizes="32x32" href="favicon.png" />
   <link rel="apple-touch-icon" sizes="180x180" href="app-icon.png" />
   <meta name="theme-color" content="#0b1020" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
       color-scheme: dark;
@@ -62,14 +65,126 @@
       background: #7cff9d;
     }
 
+    /* Sticky Navigation Bar */
+    .nav-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgba(11, 18, 39, 0.72);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border-bottom: 1px solid rgba(130, 190, 255, 0.08);
+      z-index: 1000;
+      transition: all 0.3s ease;
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-family: Outfit, sans-serif;
+      font-weight: 700;
+      font-size: 1.25rem;
+    }
+
+    .nav-logo .small-badge {
+      width: 24px;
+      height: 20px;
+      box-shadow: 0 0 10px rgba(124, 255, 157, 0.3);
+    }
+    
+    .nav-logo .small-badge::before,
+    .nav-logo .small-badge::after {
+      width: 3px;
+      height: 3px;
+      top: 8px;
+    }
+    .nav-logo .small-badge::before { left: 6px; }
+    .nav-logo .small-badge::after { right: 6px; }
+    .nav-logo .small-badge span {
+      top: 11px;
+      width: 6px;
+      height: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.94rem;
+      font-weight: 500;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: #7ee6ff;
+    }
+
+    .nav-links .nav-cta {
+      padding: 6px 14px;
+      border-radius: 99px;
+      background: rgba(124, 255, 157, 0.14);
+      border: 1px solid rgba(124, 255, 157, 0.35);
+      color: #d8ffe2;
+      font-size: 0.88rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-links .nav-cta:hover {
+      background: rgba(124, 255, 157, 0.24);
+      border-color: rgba(124, 255, 157, 0.5);
+      color: #fff;
+      transform: translateY(-1px);
+    }
+
+    .scroll-progress-container {
+      width: 100%;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .scroll-progress {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #7ee6ff, #7cff9d);
+      box-shadow: 0 0 8px rgba(126, 230, 255, 0.6);
+      transition: width 0.1s ease;
+    }
+
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 16px;
+      }
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+    }
+
     .page {
       position: relative;
       z-index: 1;
       width: min(1240px, calc(100vw - 24px));
       margin: 0 auto;
-      padding: 10px 0 12px; /* tighter top/bottom */
+      padding: 72px 0 12px; /* offset for sticky navbar */
       display: grid;
-      gap: 10px; /* smaller gaps between sections */
+      gap: 16px;
       animation: slideInUp 0.8s ease-out;
     }
 
@@ -97,6 +212,7 @@
     .hero,
     .card,
     .media-frame {
+      position: relative;
       border: 1px solid var(--line);
       background: linear-gradient(180deg, rgba(19, 31, 61, 0.8), rgba(8, 13, 28, 0.82));
       box-shadow: var(--shadow);
@@ -104,18 +220,49 @@
       border-radius: var(--radius);
       transition: all 0.3s ease;
       animation: fadeIn 0.6s ease-out;
+      overflow: hidden;
+    }
+
+    /* Mouse Glow Border Mask */
+    .hero::before,
+    .card::before,
+    .media-frame::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.5px;
+      background: radial-gradient(
+        220px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(126, 230, 255, 0.45),
+        transparent 80%
+      );
+      -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+      z-index: 10;
+    }
+
+    .hero:hover::before,
+    .card:hover::before,
+    .media-frame:hover::before {
+      opacity: 1;
     }
 
     .card:hover {
       transform: translateY(-4px);
       box-shadow: 0 24px 80px rgba(126, 230, 255, 0.2);
-      border-color: rgba(126, 230, 255, 0.4);
     }
 
     .hero {
-      padding: 12px; /* tighter hero */
+      padding: 24px;
       display: grid;
-      gap: 8px;
+      gap: 16px;
     }
 
     .brand-row {
@@ -129,13 +276,13 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 20px;
       min-width: 0;
     }
 
     .app-icon {
-      width: 72px;
-      height: 72px;
+      width: 80px;
+      height: 80px;
       flex: 0 0 auto;
       border-radius: 20px;
       overflow: hidden;
@@ -161,7 +308,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      padding: 8px 12px;
+      padding: 8px 16px;
       border-radius: 999px;
       background: rgba(124, 255, 157, 0.12);
       border: 1px solid rgba(124, 255, 157, 0.25);
@@ -205,10 +352,66 @@
       animation: glow 2s ease-in-out infinite;
     }
 
-    h1 {
+    h1, h2, h3, h4, strong {
+      font-family: Outfit, sans-serif;
+    }
+
+    .brand-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
       margin: 0;
-      font-size: clamp(2rem, 3.2vw, 3.6rem);
-      line-height: 1;
+      font-size: clamp(2.2rem, 3.5vw, 3.8rem);
+      line-height: 1.1;
+      font-weight: 800;
+      background: linear-gradient(90deg, #7ee6ff, #7cff9d);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      letter-spacing: -0.02em;
+    }
+
+    /* CSS Slime Badge Animation */
+    .slime-badge {
+      width: 36px;
+      height: 30px;
+      background: linear-gradient(180deg, #c4ffe0 0%, #62e08e 100%);
+      border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%;
+      position: relative;
+      animation: squishBubble 2s ease-in-out infinite;
+      box-shadow: 0 0 15px rgba(124, 255, 157, 0.4);
+      flex: 0 0 auto;
+      cursor: pointer;
+    }
+
+    .slime-badge::before,
+    .slime-badge::after {
+      content: "";
+      position: absolute;
+      background: #0d3420;
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      top: 11px;
+    }
+
+    .slime-badge::before { left: 9px; }
+    .slime-badge::after { right: 9px; }
+
+    .slime-badge span {
+      position: absolute;
+      left: 50%;
+      top: 16px;
+      width: 10px;
+      height: 5px;
+      border-bottom: 2px solid #0d3420;
+      border-radius: 0 0 10px 10px;
+      transform: translateX(-50%);
+    }
+
+    @keyframes squishBubble {
+      0%, 100% { transform: scale(1) translateY(0); border-radius: 50% 50% 45% 45% / 60% 60% 40% 40%; }
+      50% { transform: scale(1.08, 0.9) translateY(2px); border-radius: 60% 60% 40% 40% / 50% 50% 50% 50%; }
     }
 
     .hero p,
@@ -222,14 +425,14 @@
     .layout {
       display: grid;
       grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-      gap: 20px; /* reduced column gap */
+      gap: 20px;
       align-items: start;
     }
 
     .card {
-      padding: 10px; /* tighter cards */
+      padding: 24px;
       display: grid;
-      gap: 8px;
+      gap: 16px;
     }
 
     .card h2,
@@ -237,24 +440,127 @@
       margin: 0;
     }
 
+    /* Gamified Feature Cards Grid */
     .about-grid {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-top: 14px;
     }
 
-    .stat,
-    .bullet {
+    .stat-card {
+      position: relative;
+      padding: 16px;
       border-radius: 18px;
-      background: rgba(9, 15, 31, 0.84);
-      border: 1px solid rgba(136, 182, 255, 0.12);
-      padding: 12px 14px;
+      background: rgba(13, 20, 42, 0.45);
+      border: 1px solid rgba(130, 190, 255, 0.08);
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      transition: all 0.3s ease;
+      overflow: hidden;
     }
 
-    .stat strong {
-      display: block;
+    .stat-card::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      padding: 1.2px;
+      background: radial-gradient(
+        130px circle at var(--mouse-x, 0px) var(--mouse-y, 0px),
+        rgba(126, 230, 255, 0.3),
+        transparent 80%
+      );
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.4s ease;
+    }
+
+    .stat-card:hover::before {
+      opacity: 1;
+    }
+
+    .stat-card:hover {
+      background: rgba(13, 20, 42, 0.7);
+      transform: translateY(-2px);
+      border-color: rgba(130, 190, 255, 0.15);
+    }
+
+    .stat-icon-wrapper {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 auto;
+      transition: all 0.3s ease;
+    }
+
+    .cyan-glow {
+      background: rgba(126, 230, 255, 0.1);
+      color: #7ee6ff;
+      border: 1px solid rgba(126, 230, 255, 0.2);
+      box-shadow: 0 0 15px rgba(126, 230, 255, 0.1);
+    }
+
+    .lime-glow {
+      background: rgba(124, 255, 157, 0.1);
+      color: #7cff9d;
+      border: 1px solid rgba(124, 255, 157, 0.2);
+      box-shadow: 0 0 15px rgba(124, 255, 157, 0.1);
+    }
+
+    .purple-glow {
+      background: rgba(168, 123, 255, 0.1);
+      color: #b38dff;
+      border: 1px solid rgba(168, 123, 255, 0.2);
+      box-shadow: 0 0 15px rgba(168, 123, 255, 0.1);
+    }
+
+    .pink-glow {
+      background: rgba(255, 143, 231, 0.1);
+      color: #ff8fe7;
+      border: 1px solid rgba(255, 143, 231, 0.2);
+      box-shadow: 0 0 15px rgba(255, 143, 231, 0.1);
+    }
+
+    .stat-card:hover .stat-icon-wrapper.cyan-glow {
+      box-shadow: 0 0 20px rgba(126, 230, 255, 0.4);
+      background: rgba(126, 230, 255, 0.18);
+    }
+
+    .stat-card:hover .stat-icon-wrapper.lime-glow {
+      box-shadow: 0 0 20px rgba(124, 255, 157, 0.4);
+      background: rgba(124, 255, 157, 0.18);
+    }
+
+    .stat-card:hover .stat-icon-wrapper.purple-glow {
+      box-shadow: 0 0 20px rgba(168, 123, 255, 0.4);
+      background: rgba(168, 123, 255, 0.18);
+    }
+
+    .stat-card:hover .stat-icon-wrapper.pink-glow {
+      box-shadow: 0 0 20px rgba(255, 143, 231, 0.4);
+      background: rgba(255, 143, 231, 0.18);
+    }
+
+    .stat-info h3 {
+      margin: 0 0 4px;
       font-size: 1.05rem;
-      margin-bottom: 4px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .stat-info p {
+      margin: 0;
+      font-size: 0.86rem;
+      line-height: 1.45;
+      color: var(--muted);
     }
 
     .split {
@@ -263,6 +569,10 @@
     }
 
     .bullet {
+      border-radius: 18px;
+      background: rgba(9, 15, 31, 0.84);
+      border: 1px solid rgba(136, 182, 255, 0.12);
+      padding: 12px 14px;
       line-height: 1.5;
       color: rgba(238, 245, 255, 0.88);
     }
@@ -275,19 +585,41 @@
     .media-frame {
       overflow: hidden;
       position: relative;
-      /* baseline small so non-video frames don't force a tall card */
       min-height: 72px;
     }
 
-    .media-frame.screenshot-frame {
-      /* very compact screenshot preview */
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 0 4px;
-      height: 384px; /* 3x larger: 128px × 3 */
+    .screenshot-frame-interactive {
+      position: relative;
       overflow: hidden;
-      cursor: pointer;
+      height: 384px;
+      border-radius: var(--radius);
+      border: 1px solid var(--line);
+      background: #050910;
+    }
+
+    .gallery-slides {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .gallery-slides .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      opacity: 0;
+      transition: opacity 0.4s ease-in-out, transform 0.4s ease-in-out;
+      transform: scale(0.97);
+      pointer-events: none;
+    }
+
+    .gallery-slides .slide.active {
+      opacity: 1;
+      transform: scale(1);
+      pointer-events: auto;
     }
 
     .media-frame img,
@@ -298,27 +630,9 @@
       transition: transform 0.4s ease, filter 0.4s ease;
     }
 
-    /* Screenshot image: strictly fit the small frame */
-    .media-frame.screenshot-frame img {
-      object-fit: contain;
-      width: auto;
-      height: 100%; /* explicitly fill the screenshot frame height */
-      max-height: 100%; /* fill the forced frame height */
-      max-width: 2400px; /* 3x larger: 800px × 3 */
-      transition: opacity 140ms ease, transform 140ms ease;
-      display: block;
-      vertical-align: middle;
-    }
-
-    .media-frame.screenshot-frame:hover img {
-      transform: scale(1.02);
-      filter: brightness(1.1);
-    }
-
-    /* Video frame specific sizing: keep embedded player compact */
+    /* Video frame specific sizing */
     .media-frame.video-frame {
-      /* base compact height for desktop */
-      min-height: 640px; /* 4x larger */
+      min-height: 640px;
       display: block;
       position: relative;
     }
@@ -333,7 +647,6 @@
     }
 
     .media-frame.video-frame iframe {
-      /* make iframe fill the container so reducing the container reduces the player */
       width: 100%;
       height: 100%;
       max-height: none;
@@ -346,15 +659,14 @@
       filter: brightness(1.05);
     }
 
-    /* Make caption overlay compact so it doesn't add to frame height */
+    /* Caption styling */
     .media-frame .caption {
       position: absolute;
       left: 10px;
       right: 10px;
       bottom: 6px;
-      padding: 3px 8px;
-      border-top: none;
-      background: linear-gradient(180deg, rgba(8,13,28,0.64), rgba(8,13,28,0.44));
+      padding: 6px 12px;
+      background: linear-gradient(180deg, rgba(8,13,28,0.78), rgba(8,13,28,0.58));
       border-radius: 10px;
       backdrop-filter: blur(6px);
       font-size: 0.82rem;
@@ -385,7 +697,7 @@
     }
 
     .footer {
-      padding: 14px 18px;
+      padding: 16px 24px;
       border-radius: 22px;
       border: 1px solid rgba(136, 182, 255, 0.1);
       background: rgba(8, 13, 28, 0.68);
@@ -408,143 +720,350 @@
       .layout { grid-template-columns: 1fr; }
       .about-grid { grid-template-columns: 1fr; }
       .media-frame { min-height: 56px; }
-      .media-frame.screenshot-frame { height: 336px; }
-      /* reduce video height on tablet */
+      .screenshot-frame-interactive { height: 336px; }
       .media-frame.video-frame { min-height: 560px; }
     }
  
      @media (max-width: 680px) {
-       .page { width: min(100vw - 16px, 1240px); padding-top: 6px; }
+       .page { width: min(100vw - 16px, 1240px); padding-top: 68px; }
        .hero, .card, .media-frame { border-radius: 22px; }
-       .hero { padding: 12px; }
-       .card { padding: 10px; }
+       .hero { padding: 16px; }
+       .card { padding: 16px; }
        .media-frame { min-height: 48px; }
-       .media-frame.screenshot-frame { height: 288px; }
-       /* hide caption on very small screens to save space */
-       .media-frame.screenshot-frame .caption { display: none; }
-       /* reduce video height on small phones */
+       .screenshot-frame-interactive { height: 288px; }
+       .screenshot-frame-interactive .caption { display: none; }
        .media-frame.video-frame { min-height: 480px; }
      }
-   </style>
+
+    /* particles canvas container */
+    #particles-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+  </style>
  </head>
- <body>
-   <div class="page">
-     <header class="hero">
-       <div class="brand-row">
-         <div class="brand">
-           <div class="slime-badge" aria-hidden="true"><span></span></div>
-           <div class="app-icon" aria-hidden="true">
-             <img src="./app-icon.png" alt="Slimey Jump app icon" />
-           </div>
-           <div>
-             <h1>Slimey Jump</h1>
-             <p>A vibrant 2D endless platformer. Jump higher, build combos, chase endless heights.</p>
-           </div>
-         </div>
-         <div class="chips" aria-label="Project highlights">
-           <a class="chip play-store" href="https://play.google.com/store/apps/details?id=com.PlaygroundTest.SlimeyJump&hl=en_IN" target="_blank" rel="noopener noreferrer">Play Store</a>
-         </div>
-       </div>
-     </header>
+  <body>
+    <canvas id="particles-canvas"></canvas>
 
-     <main class="layout">
-       <section class="card" aria-labelledby="about-title">
-         <h2 id="about-title">About</h2>
-         <p>
-           Slimey Jump is a 2D endless platformer about pushing a slime upward through floating platforms,
-           building combo streaks, and chasing rainbow mode when the run gets intense.
-         </p>
-        
-          <h2 id="feature-title">Feature</h2>
-         <div class="about-grid">
-           <div class="stat">
-             <strong>Core feel</strong>
-             Quick jumps and combo streaks.
-           </div>
-           <div class="stat">
-             <strong>Style</strong>
-             Colorful, glowing arcade style.
-           </div>
-           <div class="stat">
-             <strong>Combo idea</strong>
-             Higher jumps = longer streaks = more points.
-           </div>
-           <div class="stat">
-             <strong>Media</strong>
-             All assets are local.
-           </div>
-         </div>
+    <!-- Sticky Glass Header -->
+    <nav class="nav-bar">
+      <div class="nav-container">
+        <a href="#" class="nav-logo">
+          <div class="slime-badge small-badge" aria-hidden="true"><span></span></div>
+          <span>Slimey Jump</span>
+        </a>
+        <div class="nav-links">
+          <a href="#about-title">Features</a>
+          <a href="#screenshot-title">Screenshots</a>
+          <a href="#video-title">Trailer</a>
+          <a href="privacy-policy.html">Privacy Policy</a>
+          <a class="nav-cta" href="https://play.google.com/store/apps/details?id=com.PlaygroundTest.SlimeyJump&hl=en_IN" target="_blank" rel="noopener noreferrer">Play Store</a>
+        </div>
+      </div>
+      <div class="scroll-progress-container">
+        <div class="scroll-progress" id="scroll-bar"></div>
+      </div>
+    </nav>
 
+    <div class="page">
+      <header class="hero">
+        <div class="brand-row">
+          <div class="brand">
+            <div class="app-icon" aria-hidden="true">
+              <img src="./app-icon.png" alt="Slimey Jump app icon" />
+            </div>
+            <div>
+              <h1 class="brand-title">
+                Slimey Jump 
+                <div class="slime-badge" aria-hidden="true"><span></span></div>
+              </h1>
+              <p>Bounce, streak combos, and fly high in a vibrant arcade universe.</p>
+            </div>
+          </div>
+          <div class="chips" aria-label="Project highlights">
+            <a class="chip play-store" href="https://play.google.com/store/apps/details?id=com.PlaygroundTest.SlimeyJump&hl=en_IN" target="_blank" rel="noopener noreferrer">Play Store</a>
+            <a class="chip privacy-policy" href="privacy-policy.html">Privacy Policy</a>
+          </div>
+        </div>
+      </header>
+
+      <main class="layout">
+        <section class="card" aria-labelledby="about-title">
+          <h2 id="about-title">About the Game</h2>
+          <p>
+            Slimey Jump is a fast-paced 2D arcade platformer that challenges your timing and reflexes. 
+            Guide a squishy green slime through shifting platforms, rack up combos, and chase the ultimate high score.
+          </p>
          
-       </section>
+          <h2 id="feature-title">Core Features</h2>
+          <div class="about-grid">
+            <div class="stat-card">
+              <div class="stat-icon-wrapper cyan-glow">
+                <!-- Bounce Spring SVG Icon -->
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 2v20M17 5H7M15 9H9M17 13H7M15 17H9" />
+                  <ellipse cx="12" cy="21" rx="5" ry="1.5" />
+                  <ellipse cx="12" cy="3" rx="3" ry="1" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Core Feel</h3>
+                <p>Ultra-responsive physics, quick micro-jumps, and vertical bounce trajectories.</p>
+              </div>
+            </div>
 
-       <section class="card media-grid" aria-labelledby="screenshot-title">
-         <div>
-           <h3 id="screenshot-title">Screenshot</h3>
-           <p class="meta">Screenshot gallery rotating every few seconds.</p>
-         </div>
-         <div class="media-frame screenshot-frame">
-           <img id="screenshotImage" src="./Screenshot 2026-04-06 211118.png" alt="Slimey Jump screenshot showing the slime, floating platforms, and combo UI" />
-           <div class="caption">
-             <strong>In-game look</strong>
-           </div>
-         </div>
-       </section>
-     </main>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper lime-glow">
+                <!-- Retro Game Controller SVG Icon -->
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="6" width="20" height="12" rx="4" />
+                  <path d="M6 12h4M8 10v4M15 11h.01M18 13h.01" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Vibrant Style</h3>
+                <p>Neon-glowing trails, dynamic particle physics, and a retro soundtrack.</p>
+              </div>
+            </div>
 
-     <section class="card" aria-labelledby="video-title">
-       <div>
-         <h2 id="video-title">Video</h2>
-         <p class="meta">Watch the Gameplay.</p>
-       </div>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper purple-glow">
+                <!-- Lightning Bolt SVG Icon -->
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Combo System</h3>
+                <p>Chaining platform landings boosts multipliers, unlocking Rainbow Modes.</p>
+              </div>
+            </div>
 
-       <div class="media-frame video-frame" style="min-height: 640px;">
-         <iframe
-           src="https://www.youtube.com/embed/z44rl-hI6EQ"
-           title="Slimey Jump YouTube video preview"
-           loading="lazy"
-           allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-           allowfullscreen>
-         </iframe>
-         <div class="caption">
-           <strong>Trailer / video preview</strong>
-           <p>Official trailer.</p>
-         </div>
-       </div>
-     </section>
+            <div class="stat-card">
+              <div class="stat-icon-wrapper pink-glow">
+                <!-- Local Media SVG Icon -->
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z" />
+                  <circle cx="12" cy="13" r="3" />
+                </svg>
+              </div>
+              <div class="stat-info">
+                <h3>Offline Play</h3>
+                <p>Fully self-contained gameplay engine. Play anytime, anywhere, offline.</p>
+              </div>
+            </div>
+          </div>
+        </section>
 
-     <footer class="footer">
-       Slimey Jump — Play on Google Play Store. Jump, build combos, reach new heights.
-     </footer>
-   </div>
+        <section class="card media-grid" aria-labelledby="screenshot-title">
+          <div class="gallery-header">
+            <div>
+              <h3 id="screenshot-title">Screenshots</h3>
+              <p class="meta">Explore the vibrant in-game action.</p>
+            </div>
+          </div>
+          <div class="screenshot-frame-interactive">
+            <div class="gallery-slides">
+              <img class="slide active" src="./Screenshot 2026-04-06 211023.png" alt="Slimey Jump screenshot 1" />
+              <img class="slide" src="./Screenshot 2026-04-06 211038.png" alt="Slimey Jump screenshot 2" />
+              <img class="slide" src="./Screenshot 2026-04-06 211051.png" alt="Slimey Jump screenshot 3" />
+              <img class="slide" src="./Screenshot 2026-04-06 211118.png" alt="Slimey Jump screenshot 4" />
+            </div>
+          </div>
+        </section>
+      </main>
 
-   <script>
-     (() => {
-       const screenshotImage = document.getElementById('screenshotImage');
-       const screenshots = [
-         './Screenshot 2026-04-06 211023.png',
-         './Screenshot 2026-04-06 211038.png',
-         './Screenshot 2026-04-06 211051.png',
-         './Screenshot 2026-04-06 211118.png'
-       ];
+      <section class="card" id="video-teaser-section" aria-labelledby="video-title">
+        <div>
+          <h2 id="video-title">Gameplay Video</h2>
+          <p class="meta">Watch the official YouTube trailer.</p>
+        </div>
 
-       if (!screenshotImage || screenshots.length < 2) return;
+        <div class="media-frame video-frame" style="min-height: 640px; border: 1px solid rgba(130, 190, 255, 0.2); box-shadow: 0 0 30px rgba(126, 230, 255, 0.15);">
+          <!-- YouTube Video Player -->
+          <iframe
+            id="yt-player"
+            src="https://www.youtube.com/embed/z44rl-hI6EQ"
+            title="Slimey Jump YouTube video preview"
+            loading="lazy"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+            style="width: 100%; height: 100%; border: 0; border-radius: 12px;">
+          </iframe>
 
-       let index = Math.max(0, screenshots.indexOf(screenshotImage.getAttribute('src')));
+          <div class="caption">
+            <strong>Trailer / video preview</strong>
+            <p>Official gameplay trailer showcasing mechanics and features.</p>
+          </div>
+        </div>
+      </section>
+      <footer class="footer">
+        Slimey Jump — Play on Google Play Store. Jump, build combos, reach new heights.
+      </footer>
+    </div>
+    <script>
+      (() => {
+        // --- 1. CARD HOVER GLOW EFFECT ---
+        document.querySelectorAll('.card, .hero, .media-frame, .stat-card').forEach(element => {
+          element.addEventListener('mousemove', e => {
+            const rect = element.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+            element.style.setProperty('--mouse-x', `${x}px`);
+            element.style.setProperty('--mouse-y', `${y}px`);
+          });
+        });
 
-       const rotate = () => {
-         screenshotImage.classList.add('is-fading');
-         window.setTimeout(() => {
-           index = (index + 1) % screenshots.length;
-           screenshotImage.src = screenshots[index];
-           screenshotImage.alt = `Slimey Jump screenshot ${index + 1} showing the slime, floating platforms, and combo UI`;
-           screenshotImage.classList.remove('is-fading');
-         }, 260);
-       };
+        // --- 2. BUBBLE PARTICLES BACKGROUND ---
+        const canvas = document.getElementById('particles-canvas');
+        if (canvas) {
+          const ctx = canvas.getContext('2d');
+          let particles = [];
+          let mouse = { x: null, y: null, radius: 100 };
 
-       window.setInterval(rotate, 4500);
-     })();
-   </script>
+          const resize = () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+          };
+          window.addEventListener('resize', resize);
+          resize();
+
+          window.addEventListener('mousemove', e => {
+            mouse.x = e.clientX;
+            mouse.y = e.clientY;
+          });
+          window.addEventListener('mouseleave', () => {
+            mouse.x = null;
+            mouse.y = null;
+          });
+
+          class Particle {
+            constructor() {
+              this.reset(true);
+            }
+            reset(init = false) {
+              this.x = Math.random() * canvas.width;
+              this.y = init ? Math.random() * canvas.height : canvas.height + 20;
+              this.radius = Math.random() * 8 + 3;
+              this.speedY = -(Math.random() * 0.8 + 0.3);
+              this.speedX = Math.random() * 0.4 - 0.2;
+              this.opacity = Math.random() * 0.25 + 0.05;
+              const isGreen = Math.random() > 0.4;
+              this.color = isGreen ? 'rgba(124, 255, 157, ' : 'rgba(126, 230, 255, ';
+            }
+            update() {
+              this.y += this.speedY;
+              this.x += this.speedX;
+
+              if (mouse.x !== null && mouse.y !== null) {
+                const dx = this.x - mouse.x;
+                const dy = this.y - mouse.y;
+                const distance = Math.sqrt(dx * dx + dy * dy);
+                if (distance < mouse.radius) {
+                  const force = (mouse.radius - distance) / mouse.radius;
+                  const angle = Math.atan2(dy, dx);
+                  this.x += Math.cos(angle) * force * 4;
+                  this.y += Math.sin(angle) * force * 4;
+                }
+              }
+
+              if (this.y < -20 || this.x < -20 || this.x > canvas.width + 20) {
+                this.reset(false);
+              }
+            }
+            draw() {
+              ctx.beginPath();
+              ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+              ctx.fillStyle = this.color + this.opacity + ')';
+              ctx.fill();
+            }
+          }
+
+          const count = Math.min(60, Math.floor((canvas.width * canvas.height) / 25000));
+          for (let i = 0; i < count; i++) {
+            particles.push(new Particle());
+          }
+
+          const animate = () => {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particles.forEach(p => {
+              p.update();
+              p.draw();
+            });
+            requestAnimationFrame(animate);
+          };
+          animate();
+        }
+
+        // --- 3. AUTOMATED SLIDER (NO LIGHTBOX) ---
+        const slides = document.querySelectorAll('.gallery-slides .slide');
+        let currentIndex = 0;
+        let slideInterval;
+
+        const showSlide = (index) => {
+          if (slides.length === 0) return;
+          slides.forEach(s => s.classList.remove('active'));
+          currentIndex = (index + slides.length) % slides.length;
+          slides[currentIndex].classList.add('active');
+        };
+
+        const nextSlide = () => showSlide(currentIndex + 1);
+
+        const startAutoplay = () => {
+          stopAutoplay();
+          slideInterval = setInterval(nextSlide, 5000);
+        };
+
+        const stopAutoplay = () => {
+          if (slideInterval) clearInterval(slideInterval);
+        };
+
+        if (slides.length > 0) {
+          startAutoplay();
+        }
+
+        // --- 4. SCROLL PROGRESS, SMOOTH SCROLL & MASCOT JUMP ---
+        const scrollBar = document.getElementById('scroll-bar');
+        window.addEventListener('scroll', () => {
+          const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+          const percentage = maxScroll > 0 ? (window.pageYOffset / maxScroll) * 100 : 0;
+          if (scrollBar) {
+            scrollBar.style.width = `${percentage}%`;
+          }
+        });
+
+        document.querySelectorAll('.nav-links a[href^="#"]').forEach(anchor => {
+          anchor.addEventListener('click', function (e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href');
+            const targetElement = document.querySelector(targetId);
+            if (targetElement) {
+              const offset = 90;
+              const targetPosition = targetElement.getBoundingClientRect().top + window.pageYOffset - offset;
+              window.scrollTo({
+                top: targetPosition,
+                behavior: 'smooth'
+              });
+            }
+          });
+        });
+
+        document.querySelectorAll('.slime-badge').forEach(badge => {
+          badge.addEventListener('click', () => {
+            badge.style.animation = 'none';
+            void badge.offsetWidth;
+            badge.style.animation = 'squishBubble 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) 1';
+            setTimeout(() => {
+              badge.style.animation = 'squishBubble 2s ease-in-out infinite';
+            }, 500);
+          });
+        });
+      })();
+    </script>
  </body>
 </html>
-
